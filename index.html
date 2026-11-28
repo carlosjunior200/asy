@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contabilidade Aduaneira — Curso Interativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f3f7;--card:#fff;--ink:#14213d;--mut:#5a6578;--navy:#0d1b3e;--gold:#c8901a;--goldbg:#fbf2dc;--line:#d9dee8;--ok:#1f7a4d;--bad:#b3261e;--okbg:#e3f3ea;--badbg:#fbe6e4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1226;--card:#121d38;--ink:#e8ecf5;--mut:#9aa6bf;--navy:#070e20;--gold:#e0a830;--goldbg:#2b2410;--line:#25335a;--okbg:#12301f;--badbg:#3a1714}}
+:root[data-theme="dark"]{--bg:#0a1226;--card:#121d38;--ink:#e8ecf5;--mut:#9aa6bf;--navy:#070e20;--gold:#e0a830;--goldbg:#2b2410;--line:#25335a;--okbg:#12301f;--badbg:#3a1714}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.2;margin:0 0 .5em}
+header{background:var(--navy);color:#fff;padding:28px 20px 0;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1000px;margin:0 auto}
+header h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:.2em}
+header p{margin:0 0 18px;color:#c3cce0;max-width:60ch}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:transparent;color:#c3cce0;border:0;padding:12px 16px;font:600 .95rem "Public Sans",sans-serif;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-4px}
+nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding:24px 20px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{border-left:4px solid var(--gold);padding-left:14px}
+.step b{display:block;font-family:Newsreader,serif;font-size:1.1rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;background:var(--goldbg)}
+.warn{background:var(--goldbg);border-left:4px solid var(--gold);padding:12px 14px;border-radius:6px;margin:14px 0}
+.formula{font-family:ui-monospace,Menlo,monospace;background:var(--bg);border:1px dashed var(--gold);padding:8px 10px;border-radius:6px;font-size:.88rem;margin:8px 0;overflow-x:auto}
+.val{font:700 1.4rem Newsreader,serif;color:var(--gold)}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.bar i{display:block;min-width:2px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mut)}
+.leg span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px;background:var(--c)}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:10px}
+input[type=number]{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.btn{background:var(--gold);color:#14213d;border:0;border-radius:6px;padding:10px 16px;font:600 .95rem "Public Sans",sans-serif;cursor:pointer}
+.inl{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{margin-top:8px;font-size:.92rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:7px 14px;font:600 .88rem "Public Sans",sans-serif;cursor:pointer}.pills button[aria-pressed=true]{background:var(--gold);color:#14213d;border-color:var(--gold)}
+.tacc{margin:0}.tt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;font-size:.88rem;font-variant-numeric:tabular-nums}.tt>div:first-child{border-right:2px solid var(--gold);padding-right:8px}.tt small{display:block;color:var(--mut)}.sd{font-weight:700;color:var(--gold)}
+select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;margin:4px 0}
+.ch{border-top:6px solid var(--c);margin:0}.nota{border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}.nh{background:var(--navy);color:#fff;padding:10px 14px;font-weight:600}.ng{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px 14px;font-size:.9rem}.ng span{color:var(--mut)}.ng b{text-align:right}.nt{background:var(--goldbg);padding:12px 14px;display:flex;justify-content:space-between;font-size:1.1rem}.cb{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.95rem}.cb input{margin-top:5px}
+:root[data-theme='dark']{color-scheme:dark}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.tbtn{flex:none;background:transparent;color:#fff;border:1px solid #c3cce0;border-radius:20px;padding:8px 14px;font:600 .85rem 'Public Sans',sans-serif;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--gold)}textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}summary{cursor:pointer}
+.vb,.vc{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.vc button{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:4px 10px;font:600 .8rem 'Public Sans',sans-serif;cursor:pointer}
+#selb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:6px;background:var(--navy);padding:8px;border-radius:30px;box-shadow:0 4px 16px rgba(0,0,0,.35)}#selb[hidden]{display:none}#selb button{background:var(--gold);color:#14213d;border:0;border-radius:20px;padding:8px 14px;font:600 .9rem 'Public Sans',sans-serif;cursor:pointer}
+input[type=text]{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px}.ts{background:var(--gold);color:#14213d;border:0;border-radius:14px;padding:3px 10px;font:600 .8rem 'Public Sans',sans-serif;cursor:pointer}
+.tops{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.perf{display:flex;gap:14px;align-items:center;margin-bottom:12px}.av{position:relative;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#14213d;display:grid;place-items:center;font:700 1.4rem Newsreader,Georgia,serif;overflow:hidden;flex:none}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.btn.g{background:#fff;color:#1f1f1f;border:1px solid #747775}
+footer{font-size:.82rem;color:var(--mut);margin-top:24px}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class='top'><h1>Contabilidade Aduaneira</h1><div class='tops'><button id='conta' class='tbtn' aria-label='Conta e sessão'></button><button id='tema' class='tbtn' aria-label='Mudar tema claro ou escuro'></button></div></div>
+<p>Do valor na fatura ao custo real na fronteira: aprenda a apurar tributos e a separar custo do estoque de IVA recuperável.</p>
+<nav role="tablist" id="tabs">
+<button role="tab" data-t="m0" aria-selected="true">Entrar</button>
+<button role="tab" data-t="m1" aria-selected="false">1. Fundamentos</button>
+<button role="tab" data-t="m2" aria-selected="false">2. Cálculo passo a passo</button>
+<button role="tab" data-t="m3" aria-selected="false">3. Simulador</button>
+<button role="tab" data-t="m4" aria-selected="false">Quiz</button>
+<button role="tab" data-t="m5" aria-selected="false">4. Lançamentos</button>
+<button role="tab" data-t="m6" aria-selected="false">5. ASYCUDA</button>
+<button role="tab" data-t="m7" aria-selected="false">6. Liquidação</button>
+<button role="tab" data-t="m8" aria-selected="false">7. Laboratório</button>
+</nav></div></header>
+<main><div class="wrap">
+<details class='card' id='vp'><summary><b>🔊 Leitura de voz e personalização</b></summary>
+<p>Selecione qualquer texto da página para ouvir, ou use os botões Ouvir em cada cartão.</p>
+<div class='two'><div>
+<label>Voz<select id='vsel'></select></label>
+<label>Velocidade: <span id='vr'></span><input type='range' id='vrate' min='0.75' max='1.5' step='0.05'></label>
+<label>Tom, de grave a agudo: <span id='vt'></span><input type='range' id='vpitch' min='0.5' max='2' step='0.1'></label>
+<label>Volume: <span id='vv'></span><input type='range' id='vvol' min='0' max='1' step='0.05'></label></div>
+<div><label>Texto personalizado<textarea id='vtxt' rows='6' placeholder='Cole ou escreva um trecho para ouvir'></textarea></label>
+<div class='vb'><button class='btn' id='vplay'>🔊 Ouvir texto</button><button class='btn' id='vpause'>⏸ Pausar</button><button class='btn' id='vstop'>⏹ Parar</button></div><p id='vmsg' class='fb'></p></div></div></details>
+<div id='selb' hidden><button id='selok'>🔊 Ouvir seleção</button><button id='selst' aria-label='Parar leitura'>⏹</button></div>
+
+<section id='m0' class='on'>
+<div class='card'><h2>Entrar / Conta Google</h2><p>Entre com a sua conta Google para guardar o seu progresso e as preferências de voz neste dispositivo, ou continue como visitante para testar tudo sem iniciar sessão.</p>
+<div id='lg'></div><div id='gbtn' style='margin-top:12px'></div><div id='gst' class='fb'></div></div>
+<div class='card' id='gcfg'><h3>Configuração do Google (CLIENT_ID)</h3><p>O login usa o Google Identity Services (OAuth 2.0). Crie um ID de cliente do tipo “Aplicação Web” no Google Cloud, autorize a origem onde hospeda este ficheiro e cole o CLIENT_ID abaixo. Também pode fixá-lo na constante CLIENT_ID do código.</p>
+<input type='text' id='gid' placeholder='xxxx.apps.googleusercontent.com'><button class='btn' id='cids'>Guardar CLIENT_ID</button>
+<div class='warn'>Os dados de sessão e de progresso ficam apenas neste navegador (localStorage). Esta versão lê o perfil no próprio navegador; num sistema real, valide o token do Google no servidor.</div></div>
+</section>
+<section id="m1">
+<div class="card"><h2>O que é Contabilidade Aduaneira</h2>
+<p>É a especialidade contábil e fiscal que regista, apura e controla financeiramente as operações de importação, exportação e movimentação transfronteiriça de mercadorias.</p>
+<p>A contabilidade geral acompanha operações domésticas, faturação e apuração periódica global. A aduaneira concentra-se no <b>custo real da mercadoria na fronteira</b>, nos encargos do desembaraço, no tratamento cambial e no cumprimento documental perante as autoridades fiscais e aduaneiras.</p></div>
+
+<h2>Como funciona na prática</h2>
+<div class="grid">
+<div class="card step"><b>1. Classificação pautal</b>Identificar o código no Sistema Harmonizado (SH) / Pauta Aduaneira para saber alíquotas de direitos, impostos especiais, reduções ou isenções.</div>
+<div class="card step"><b>2. Valor aduaneiro e tributos</b>Determinar a base na fronteira (normalmente o CIF: mercadoria + seguro + frete internacional) e calcular direitos, emolumentos e impostos.</div>
+<div class="card step"><b>3. Conversão cambial e custo</b>Converter a moeda estrangeira para Kz segundo as regras e datas exigidas e alocar os gastos necessários até ao custo do estoque ou do ativo imobilizado.</div>
+<div class="card step"><b>4. Conciliação e regimes</b>Conferir fatura comercial, conhecimento de embarque, declaração aduaneira, comprovativos de câmbio e escrituração; controlar prazos, saldos e garantias em regimes especiais (admissão temporária, entreposto, suspensivos, aperfeiçoamento).</div>
+</div>
+
+<div class="card scroll" style="margin-top:18px"><h3>Contabilidade Aduaneira vs. Contabilidade Fiscal Geral</h3>
+<table><tr><th></th><th>Aduaneira</th><th>Fiscal geral</th></tr>
+<tr><td><b>Foco central</b></td><td>Custo da mercadoria na fronteira, desembaraço e câmbio</td><td>Operações internas, faturação e resultado do período</td></tr>
+<tr><td><b>Marco de registo</b></td><td>Declaração aduaneira, data do despacho e câmbio aplicável</td><td>Fatura, data da operação e fecho periódico</td></tr>
+<tr><td><b>Custos sensíveis</b></td><td>CIF, direitos, emolumentos, armazenagem, variação cambial</td><td>Custos operacionais, impostos sobre o lucro, IVA corrente</td></tr>
+<tr><td><b>Impacto de falhas</b></td><td>Retenção da carga, multas, armazenagem extra, margem distorcida</td><td>Correções, juros e coimas na apuração periódica</td></tr></table></div>
+
+<div class="card"><h3>Pontos de atenção crítica</h3>
+<ul>
+<li><b>Classificação pautal errada:</b> alíquota incorreta, retificação da declaração e multas.</li>
+<li><b>Câmbio e data incorretos:</b> base de cálculo errada e diferenças no custo.</li>
+<li><b>Documentação divergente:</b> carga retida e armazenagem extra a cada dia.</li>
+<li><b>Misturar custo de estoque com despesa do período:</b> margem bruta distorcida e custo unitário inflacionado.</li></ul></div>
+</section>
+
+<section id="m2">
+<div class="card"><h2>Estudo de caso: equipamentos elétricos e eletrónicos</h2>
+<p>Dados base: FOB USD 5.000 · Frete USD 800 · Seguro USD 200 · Câmbio 1 USD = 920 Kz · Direitos 10% · Emolumentos 1% · IVA 14% · Despesas locais 350.000 Kz.</p></div>
+<div class="grid" id="steps"></div>
+<div class="card scroll" style="margin-top:18px"><h3>Quadro de apuramento</h3><table id="t2"></table></div>
+<div class="card"><h3>Composição do custo total</h3><div id="b2"></div></div>
+<div class="warn" id="alert2"></div>
+</section>
+
+<section id="m3">
+<div class="two">
+<div class="card"><h3>Parâmetros</h3><div class="inl" id="inp"></div>
+<button class="btn" id="reset">Restaurar exemplo base (USD 5.000 / 920 Kz)</button></div>
+<div class="card"><h3>Resultado em tempo real</h3>
+<p>CIF: <span class="val" id="sCif"></span></p><p>Custo do estoque: <span class="val" id="sEst"></span></p><p>IVA a recuperar: <span class="val" id="sIva"></span></p>
+<div id="b3"></div></div></div>
+<div class="card scroll"><table id="t3"></table></div>
+</section>
+
+<section id="m4"><div class="card"><h2>Mini-quiz de fixação</h2><div id="quiz"></div><p id="score" class="val"></p></div></section>
+
+<section id="m5">
+<div class="card"><h2>Lançamentos contabilísticos da importação</h2><p>Os valores acompanham o simulador: altere os parâmetros lá e volte aqui. Escolha uma etapa para filtrar.</p>
+<div class="pills" id="pl"></div>
+<label style="max-width:280px;margin-top:14px">Câmbio na liquidação (Kz por USD)<input type="number" id="liq" min="0" step="any" value="935"></label></div>
+<div class="card scroll"><table id="jt"></table><p id="jchk" class="fb"></p></div>
+<h3>Razonetes (T-accounts)</h3><div class="grid" id="ta"></div>
+<div class="card" style="margin-top:18px"><h3>Descubra o Débito e o Crédito</h3><div id="pr"></div></div>
+<div class="warn">Simplificação didática: assume-se que todo o CIF é devido a fornecedores do exterior em USD, e que a diferença cambial surge entre o câmbio de registo e o da liquidação.</div>
+</section>
+<section id='m6'>
+<div class='card'><h2>O que é o ASYCUDA</h2><p>O ASYCUDA (Automated System for Customs Data, ou Sistema Automatizado de Dados Aduaneiros) é uma plataforma informática desenvolvida pela UNCTAD para modernizar, informatizar e agilizar os procedimentos aduaneiros.</p><p>O <b>ASYCUDA World</b>, versão baseada na web, é a ponte digital entre operadores económicos, despachantes aduaneiros, transportadoras e agentes de carga e a administração aduaneira (em Angola, a AGT).</p></div>
+<div class='card' id='vidc'><h3>Vídeo: ASYCUDA Submissão do Manifesto de Carga</h3>
+<p>Vídeo oficial do canal AGT - Angola (cerca de 1m43s), já incluído neste app em formato MP4. Use os marcos do roteiro abaixo para saltar para cada momento, ou carregue outro MP4 local.</p>
+<video id='vid' controls preload='metadata' playsinline style='width:100%;border-radius:8px;background:#000'><source id='vsrc' src='/_blob/4a2ee16101b9c5c2ee42569c5518d3bf' type='video/mp4'>O seu navegador não suporta vídeo MP4.</video>
+<div id='vst' class='fb'></div>
+<div class='vb'><label class='btn' style='margin:0;cursor:pointer'>Carregar MP4 local<input type='file' id='vfile' accept='video/mp4' hidden></label><a class='btn' href='https://youtu.be/NOl4kNiGHTE' target='_blank' rel='noopener' style='text-decoration:none'>Abrir no YouTube</a></div>
+<label style='margin-top:12px'>Caminho do ficheiro MP4<input type='text' id='vpath' value='/_blob/4a2ee16101b9c5c2ee42569c5518d3bf'></label><button class='btn' id='vset'>Aplicar caminho</button></div>
+<h3>Roteiro do vídeo com marcos de tempo</h3><div class='grid' id='tr'></div>
+<h3 style='margin-top:18px'>Objetivos e benefícios</h3><div class='grid' id='ben'></div>
+<h3 style='margin-top:18px'>Fluxo operacional em 5 etapas</h3><div class='card'><div class='pills' id='fl'></div><div id='fd' class='warn'></div></div>
+<h3>Canais de seletividade</h3><div class='grid' id='chn'></div>
+<div class='card' style='margin-top:18px'><h3>ASYCUDA e Contabilidade Aduaneira</h3><p>A declaração registada e a nota de liquidação geradas no sistema são a base oficial para:</p><ul><li>conciliar os valores declarados com a fatura comercial e com o razão;</li><li>validar os custos de importação que entram no estoque (CIF, direitos e emolumentos);</li><li>comprovar o IVA recuperável ou dedutível;</li><li>usar a referência ou comprovativo de pagamento e a nota de saída como suporte do custo de importação e do estoque;</li><li>manter arquivo histórico para auditoria.</li></ul></div>
+</section>
+<section id='m7'>
+<div class='card'><h2>Motor de liquidação: estudo de caso</h2><p>Equipamentos e materiais elétricos/eletrónicos, importação para consumo. FOB USD 5.000 · Frete USD 800 · Seguro USD 200 · Câmbio 920 Kz · Direitos 10% · Emolumentos 1% · IVA 14%.</p></div>
+<div class='grid' id='as'></div>
+<h3 style='margin-top:18px'>Nota de liquidação do sistema (espelho)</h3><div id='nt0'></div>
+<h2 style='margin-top:28px'>Simulador de declaração e liquidação</h2>
+<div class='two'><div class='card'><div class='inl' id='ai'></div><label>Regime aduaneiro<select id='reg'><option value='def'>Importação definitiva (consumo)</option><option value='temp'>Admissão temporária (suspensão)</option><option value='isen'>Isenção pautal (direitos 0%)</option></select></label><button class='btn' id='ares'>Restaurar exemplo padrão (USD 5.000 / 920 Kz)</button></div>
+<div class='card'><div id='ab'></div></div></div>
+<div id='nt1'></div>
+</section>
+<section id='m8'>
+<div class='card'><h2>Laboratório de conferência</h2><p>Marque o que está pronto antes de submeter a declaração e veja o canal mais provável.</p><div id='ck'></div><div id='cv' class='warn'></div></div>
+<div class='card'><h3>Quiz do ASYCUDA</h3><div id='q2'></div><p id='sc2' class='val'></p></div>
+</section>
+<footer>Aviso: alíquotas, códigos pautais, taxas, nomenclaturas de contas e câmbio deste exemplo são didáticos e devem ser adaptados ao plano de contas oficial, ao código pautal e à legislação e ao câmbio vigentes na data do despacho. Consulte a Pauta Aduaneira no <a href="https://agt.minfin.gov.ao/PortalAGT/#!/servicos-aduaneiros//pauta-aduaneira" target="_blank" rel="noopener">portal da AGT</a>.</footer>
+</div></main>
+<script>
+const base={fob:5000,frete:800,seguro:200,cambio:920,da:10,em:1,iva:14,local:350000};
+const f=(n,d=0)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const kz=n=>f(n,0)+' Kz';
+function calc(v){const cif=v.fob+v.frete+v.seguro,cifKz=cif*v.cambio,da=cifKz*v.da/100,em=cifKz*v.em/100,baseIva=cifKz+da+em,iva=baseIva*v.iva/100,enc=da+em+iva,total=cifKz+enc+v.local,est=cifKz+da+em+v.local;return{cif,cifKz,da,em,baseIva,iva,enc,total,est}}
+const col={cif:'#3a5a9b',da:'#c8901a',em:'#e8c26a',iva:'#6b7a99',loc:'#2f8f83'};
+function bar(c,v){const p=[['CIF',c.cifKz,col.cif],['Direitos',c.da,col.da],['Emolumentos',c.em,col.em],['IVA recuperável',c.iva,col.iva],['Despesas locais',v.local,col.loc]];
+return '<div class="bar">'+p.map(x=>`<i style="width:${x[1]/c.total*100}%;background:${x[2]}" title="${x[0]}"></i>`).join('')+'</div><div class="leg">'+p.map(x=>`<span style="--c:${x[2]}">${x[0]}: ${kz(x[1])} (${f(x[1]/c.total*100,1)}%)</span>`).join('')+'</div>'}
+function table(c,v){const r=(a,b,d)=>`<tr><td>${a}</td><td>${b}</td><td class="n">${kz(d)}</td></tr>`;
+return '<tr><th>Rubrica</th><th>Fórmula</th><th class="n">Valor</th></tr>'+
+r('Valor aduaneiro (CIF)',`(${f(v.fob)} + ${f(v.frete)} + ${f(v.seguro)}) USD × ${f(v.cambio)}`,c.cifKz)+
+r('Direitos aduaneiros',`CIF × ${v.da}%`,c.da)+r('Emolumentos aduaneiros',`CIF × ${v.em}%`,c.em)+
+r('Base do IVA','CIF + Direitos + Emolumentos',c.baseIva)+r('IVA na importação (recuperável)',`Base × ${v.iva}%`,c.iva)+
+`<tr class="tot"><td>Encargos na alfândega</td><td>Direitos + Emolumentos + IVA</td><td class="n">${kz(c.enc)}</td></tr>`+
+r('Despesas locais','Transporte, manuseamento, armazenagem',v.local)+
+`<tr class="tot"><td>Custo total estimado da carga</td><td>CIF + Encargos + Despesas locais</td><td class="n">${kz(c.total)}</td></tr>`+
+`<tr class="tot"><td>Custo do estoque</td><td>CIF + Direitos + Emolumentos + Despesas locais</td><td class="n">${kz(c.est)}</td></tr>`}
+// Módulo 2
+const c0=calc(base);
+document.getElementById('steps').innerHTML=[
+['Passo 1 — Valor aduaneiro (CIF)','CIF = FOB + Frete + Seguro<br>= 5.000 + 800 + 200 = USD 6.000<br>6.000 × 920 = <b>'+kz(c0.cifKz)+'</b>'],
+['Passo 2 — Direitos (10%)','5.520.000 × 10% = <b>'+kz(c0.da)+'</b>'],
+['Passo 3 — Emolumentos (1%)','5.520.000 × 1% = <b>'+kz(c0.em)+'</b>'],
+['Passo 4 — Base do IVA e IVA (14%)','Base = 5.520.000 + 552.000 + 55.200 = '+kz(c0.baseIva)+'<br>IVA = <b>'+kz(c0.iva)+'</b>'],
+['Totais','Encargos = '+kz(c0.enc)+'<br>+ CIF + despesas locais<br>Custo total = <b>'+kz(c0.total)+'</b>']
+].map(s=>`<div class="card"><h3>${s[0]}</h3><div class="formula">${s[1]}</div></div>`).join('');
+document.getElementById('t2').innerHTML=table(c0,base);
+document.getElementById('b2').innerHTML=bar(c0,base);
+document.getElementById('alert2').innerHTML=`<b>Alerta contabilístico:</b> o <b>custo do estoque</b> é ${kz(c0.est)} (CIF + direitos + emolumentos não recuperáveis + gastos até à condição e local atuais). Os <b>${kz(c0.iva)}</b> de IVA são <b>dedutíveis / a recuperar</b>, conforme o enquadramento fiscal, e não entram no custo unitário. Incluí-los inflaciona o custo e reduz a margem bruta aparente.`;
+// Módulo 3
+const labs=[['fob','FOB (USD)'],['frete','Frete (USD)'],['seguro','Seguro (USD)'],['cambio','Câmbio (Kz por USD)'],['da','Direitos (%)'],['em','Emolumentos (%)'],['iva','IVA (%)'],['local','Despesas locais (Kz)']];
+const inp=document.getElementById('inp');
+inp.innerHTML=labs.map(l=>`<label>${l[1]}<input type="number" min="0" step="any" id="i_${l[0]}"></label>`).join('');
+function setIn(v){labs.forEach(l=>document.getElementById('i_'+l[0]).value=v[l[0]])}
+function upd(){const v={};labs.forEach(l=>v[l[0]]=Math.max(0,parseFloat(document.getElementById('i_'+l[0]).value)||0));const c=calc(v);
+cur={v,c};if(window.onSim)onSim();sCif.textContent=kz(c.cifKz);sEst.textContent=kz(c.est);sIva.textContent=kz(c.iva);
+t3.innerHTML=table(c,v);b3.innerHTML=c.total>0?bar(c,v):''}
+inp.addEventListener('input',upd);
+reset.onclick=()=>{setIn(base);upd()};setIn(base);upd();
+// Quiz
+const Q=[
+['Na importação, qual é a base de cálculo do IVA?',['Apenas o valor FOB','CIF + direitos aduaneiros + emolumentos','Somente as despesas locais'],1,'A base do IVA soma o CIF, os direitos e os emolumentos (6.127.200 Kz no exemplo).'],
+['Como se compõe o valor CIF?',['FOB + frete + seguro','FOB + IVA + emolumentos','Frete + seguro apenas'],0,'CIF significa custo, seguro e frete: FOB + frete internacional + seguro.'],
+['No exemplo, quanto entra no custo do estoque?',['7.335.008 Kz, incluindo o IVA','6.477.200 Kz, sem o IVA recuperável','5.520.000 Kz, apenas o CIF'],1,'O IVA recuperável (857.808 Kz) fica fora do custo. Entram CIF, direitos, emolumentos e despesas locais.'],
+['Por que separar IVA recuperável do custo do estoque?',['Para evitar inflacionar o custo unitário e distorcer a margem','Porque o IVA não existe na importação','Para pagar menos direitos aduaneiros'],0,'Misturar os dois infla o custo unitário e distorce a margem bruta.']];
+let sc=0,ans=0;const qz=document.getElementById('quiz');
+qz.innerHTML=Q.map((q,i)=>`<div class="card"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}<div class="fb" id="fb${i}"></div></div>`).join('');
+qz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.q,o=+b.dataset.o,q=Q[i];
+if(document.getElementById('fb'+i).textContent)return;
+const ok=o===q[2];if(ok)sc++;ans++;b.classList.add(ok?'ok':'bad');
+qz.querySelector(`[data-q="${i}"][data-o="${q[2]}"]`).classList.add('ok');
+document.getElementById('fb'+i).textContent=(ok?'Correto. ':'Não é essa. ')+q[3];
+if(ans===Q.length)score.textContent=`Resultado: ${sc} de ${Q.length}`});
+// Lançamentos
+var cur;let stg=0;
+const AC={mt:'Mercadorias em trânsito',es:'Estoque de mercadorias',fe:'Fornecedores do exterior (ME)',iv:'IVA dedutível (a recuperar)',bc:'Bancos (disponibilidades)',pc:'Perdas cambiais',gc:'Ganhos cambiais'};
+function entries(){const{v,c}=cur,L=parseFloat(liq.value)||v.cambio,dif=c.cif*(L-v.cambio);
+const E=[[1,'mt','fe',c.cifKz,'Fatura comercial + conhecimento de embarque','Reconhece a mercadoria (CIF em Kz ao câmbio de registo) e a dívida ao fornecedor.'],
+[2,'mt','bc',c.da,'Declaração aduaneira / documento de pagamento','Direitos não recuperáveis: integram o custo da mercadoria.'],
+[2,'mt','bc',c.em,'Declaração aduaneira / documento de pagamento','Emolumentos são gasto necessário: entram no custo.'],
+[2,'iv','bc',c.iva,'Declaração aduaneira / documento de pagamento','IVA suportado é recuperável: vai para conta própria, fora do custo.'],
+[3,'mt','bc',v.local,'Faturas de transporte e armazenagem','Gastos até à condição e local atuais incorporam o custo.'],
+[4,'es','mt',c.est,'Guia de entrada em armazém','Transfere o custo final (sem o IVA recuperável) para o estoque disponível.'],
+[4,'fe','bc',c.cifKz,'Comprovativo de pagamento ao exterior','Liquida a dívida pelo valor registado.']];
+if(dif>0)E.push([4,'pc','bc',dif,'Nota de câmbio do banco','O câmbio subiu até à liquidação: perda cambial.']);
+if(dif<0)E.push([4,'bc','gc',-dif,'Nota de câmbio do banco','O câmbio desceu até à liquidação: ganho cambial.']);
+return E}
+const sm=a=>a.reduce((x,y)=>x+y,0);
+function renderJ(){if(!cur)return;const E=entries().filter(e=>!stg||e[0]===stg);
+jt.innerHTML='<tr><th>Etapa</th><th>Débito</th><th>Crédito</th><th class="n">Valor (Kz)</th><th>Documento</th><th>Explicação</th></tr>'+E.map(e=>`<tr><td>${e[0]}</td><td>${AC[e[1]]}</td><td>${AC[e[2]]}</td><td class="n">${kz(e[3])}</td><td>${e[4]}</td><td>${e[5]}</td></tr>`).join('');
+const A={};E.forEach(e=>{(A[e[1]]=A[e[1]]||{d:[],c:[]}).d.push(e[3]);(A[e[2]]=A[e[2]]||{d:[],c:[]}).c.push(e[3])});
+const L=a=>a.map(x=>'<div>'+kz(x)+'</div>').join('');
+ta.innerHTML=Object.keys(A).map(k=>{const s=sm(A[k].d)-sm(A[k].c);return `<div class="card tacc"><b>${AC[k]}</b><div class="tt"><div><small>Débito</small>${L(A[k].d)}</div><div><small>Crédito</small>${L(A[k].c)}</div></div><div class="sd">Saldo ${s>=0?'devedor':'credor'}: ${kz(Math.abs(s))}</div></div>`}).join('');
+const td=sm(Object.values(A).map(a=>sm(a.d))),tc=sm(Object.values(A).map(a=>sm(a.c)));
+jchk.textContent=`Total de débitos: ${kz(td)} | Total de créditos: ${kz(tc)} | ${Math.abs(td-tc)<0.01?'Equilibrado':'Desequilibrado'}`}
+onSim=renderJ;liq.oninput=renderJ;
+pl.innerHTML=['Todas','1. CIF em trânsito','2. Encargos e IVA','3. Despesas locais','4. Estoque e câmbio'].map((t,i)=>`<button data-s="${i}" aria-pressed="${i===0}">${t}</button>`).join('');
+pl.onclick=e=>{const b=e.target.closest('button');if(!b)return;stg=+b.dataset.s;pl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderJ()};
+renderJ();
+// Prática
+const P=[['Pagar os direitos aduaneiros na alfândega','mt','bc','Os direitos não são recuperáveis: aumentam o custo da mercadoria (débito) e saem do banco (crédito).'],
+['Classificar o IVA suportado na alfândega','iv','bc','O IVA é recuperável: debita-se IVA dedutível, não o custo. O banco é creditado pelo pagamento.'],
+['Reconhecer a fatura do fornecedor estrangeiro (CIF)','mt','fe','A mercadoria em trânsito aumenta (débito) e nasce a dívida ao fornecedor (crédito).'],
+['Pagar o transporte interno até ao armazém','mt','bc','É gasto necessário para colocar a mercadoria no local atual: capitaliza no custo.'],
+['Transferir o custo final para o estoque disponível','es','mt','O estoque disponível aumenta (débito) e a conta de trânsito é baixada (crédito).']];
+const op=k=>Object.keys(AC).map(x=>`<option value="${x}">${AC[x]}</option>`).join('');
+pr.innerHTML=P.map((p,i)=>`<div class="card"><b>${i+1}. ${p[0]}</b><label>Debitar<select id="d${i}"><option value="">Escolha</option>${op()}</select></label><label>Creditar<select id="c${i}"><option value="">Escolha</option>${op()}</select></label><button class="btn" data-p="${i}">Verificar</button><div class="fb" id="pf${i}"></div></div>`).join('');
+pr.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p,p=P[i],d=document.getElementById('d'+i).value,c=document.getElementById('c'+i).value,o=document.getElementById('pf'+i);
+if(!d||!c){o.textContent='Escolha uma conta a debitar e uma a creditar.';return}
+o.style.color=d===p[1]&&c===p[2]?'var(--ok)':'var(--bad)';
+o.textContent=(d===p[1]&&c===p[2]?'Correto. ':'Quase. Resposta: débito em '+AC[p[1]]+', crédito em '+AC[p[2]]+'. ')+p[3]};
+// ASYCUDA
+const $=id=>document.getElementById(id);
+$('ben').innerHTML=['Menor tempo de desembaraço','Padronização internacional de dados','Transparência no cálculo de tributos','Rastreabilidade eletrónica de documentos','Gestão automatizada de riscos','Estatísticas fiáveis de comércio exterior'].map(b=>`<div class='card step'>${b}</div>`).join('');
+const FL=[['1. Manifesto','Agentes de navegação, transportadoras ou agentes aéreos elaboram o manifesto e os títulos de transporte e submetem por via eletrónica, sem se deslocarem à AGT, os dados do transporte, conhecimentos de embarque, pesos, volumes e consignatários.'],['2. Declaração (DU)','O despachante ou operador autorizado indica o regime (consumo, exportação, trânsito, admissão temporária, entreposto), o código SH, o país de origem, o valor aduaneiro e anexa fatura, conhecimento, seguro e licenças. Após a submissão, o sistema gera uma referência para pagamento dos direitos e demais imposições.'],['3. Liquidação automática','O motor de cálculo cruza código pautal, regime, câmbio registado no sistema e valor CIF para liquidar direitos, emolumentos e IVA.'],['4. Seletividade','A análise de risco encaminha a declaração, após o pagamento, para o canal azul, verde, amarelo ou vermelho, priorizando fiscalizações sem travar operações de baixo risco.'],['5. Nota de saída e desembaraço','Cumpridos os controlos, o operador do terminal emite a nota de saída e a polícia fiscal valida a retirada da mercadoria do recinto portuário. O histórico fica arquivado para auditoria e contabilidade.']];
+$('fl').innerHTML=FL.map((s,i)=>`<button data-i='${i}' aria-pressed='${i===0}'>${s[0]}</button>`).join('');
+const showF=i=>{$('fd').innerHTML='<b>'+FL[i][0]+'</b><br>'+FL[i][1]};showF(0);
+$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('fl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));showF(+b.dataset.i)};
+$('chn').innerHTML=[['Canal azul','Auditoria pós-desalfandegamento','#1f5fbf','A declaração é alvo de auditoria depois do desalfandegamento.'],['Canal verde','Liberação direta','#1f7a4d','Risco baixo: liquidada a declaração, a carga é liberada sem conferência adicional.'],['Canal amarelo','Conferência documental','#e0b000','Um oficial confere os documentos anexos contra os dados declarados.'],['Canal vermelho','Inspeção física','#b3261e','Risco alto: a mercadoria é aberta e conferida em peso, quantidade e classificação.']].map(c=>`<div class='card ch' style='--c:${c[2]}'><h3>${c[0]}</h3><b>${c[1]}</b><p>${c[3]}</p></div>`).join('');
+function calcA(v,r){const c=calc(v),da=r==='def'?c.da:0,em=c.em,base=c.cifKz+da+em,iva=r==='temp'?0:base*v.iva/100;return{c,da,em,base,iva,tot:da+em+iva,gar:r==='temp'?c.da+c.iva:0}}
+function nota(el,k,v,reg){const nm={def:'Importação definitiva (consumo)',temp:'Admissão temporária (suspensão)',isen:'Isenção pautal'};
+el.innerHTML=`<div class='nota'><div class='nh'>Nota de liquidação aduaneira (ilustrativa)</div><div class='ng'><span>Regime</span><b>${nm[reg]}</b><span>Código SH (ilustrativo)</span><b>8504.40 · equipamentos elétricos</b><span>Valor CIF (USD)</span><b>${f(k.c.cif,2)}</b><span>Câmbio registado</span><b>${f(v.cambio)} Kz/USD</b><span>Valor CIF (Kz)</span><b>${kz(k.c.cifKz)}</b><span>Direitos (${reg==='def'?v.da:0}%)</span><b>${kz(k.da)}</b><span>Emolumentos (${v.em}%)</span><b>${kz(k.em)}</b><span>Base do IVA</span><b>${kz(k.base)}</b><span>IVA (${reg==='temp'?'suspenso':v.iva+'%'})</span><b>${kz(k.iva)}</b>${k.gar?`<span>Garantia exigida (direitos + IVA)</span><b>${kz(k.gar)}</b>`:''}</div><div class='nt'><span>Total liquidado</span><b>${kz(k.tot)}</b></div></div>`}
+const k0=calcA(base,'def');
+$('as').innerHTML=[['Etapa 1 — Valor aduaneiro (CIF)','CIF = FOB + Frete + Seguro<br>5.000 + 800 + 200 = USD 6.000<br>6.000 × 920 = <b>'+kz(c0.cifKz)+'</b>'],['Etapa 2 — Direitos (10%)','Base: CIF<br>5.520.000 × 10% = <b>'+kz(c0.da)+'</b>'],['Etapa 3 — Emolumentos (1%)','Base: CIF<br>5.520.000 × 1% = <b>'+kz(c0.em)+'</b>'],['Etapa 4 — Base do IVA e IVA (14%)','Base = 5.520.000 + 552.000 + 55.200 = '+kz(c0.baseIva)+'<br>IVA = <b>'+kz(c0.iva)+'</b>'],['Etapa 5 — Total da liquidação','Direitos + Emolumentos + IVA = <b>'+kz(k0.tot)+'</b><br>Custo na saída = CIF + encargos = '+kz(c0.cifKz+k0.tot)+'<br>Com 350.000 Kz de despesas locais = <b>'+kz(c0.total)+'</b>']].map(s=>`<div class='card'><h3>${s[0]}</h3><div class='formula'>${s[1]}</div></div>`).join('');
+nota($('nt0'),k0,base,'def');
+const AL=[['fob','FOB (USD)'],['frete','Frete (USD)'],['seguro','Seguro (USD)'],['cambio','Câmbio (Kz/USD)'],['da','Direitos (%)'],['em','Emolumentos (%)'],['iva','IVA (%)']];
+$('ai').innerHTML=AL.map(l=>`<label>${l[1]}<input type='number' min='0' step='any' id='a_${l[0]}'></label>`).join('');
+function updA(){const v={local:0};AL.forEach(l=>v[l[0]]=Math.max(0,parseFloat($('a_'+l[0]).value)||0));const reg=$('reg').value,k=calcA(v,reg),m=k.c.cifKz,s=(m+k.tot)||1;
+const P=[['Mercadoria (CIF)',m,col.cif],['Direitos',k.da,col.da],['Emolumentos',k.em,col.em],['IVA',k.iva,col.iva]];
+$('ab').innerHTML=`<p>CIF: <span class='val'>${kz(m)}</span></p><p>Total da liquidação: <span class='val'>${kz(k.tot)}</span></p><div class='bar'>${P.map(x=>`<i style='width:${x[1]/s*100}%;background:${x[2]}'></i>`).join('')}</div><div class='leg'>${P.map(x=>`<span style='--c:${x[2]}'>${x[0]}: ${f(x[1]/s*100,1)}%</span>`).join('')}</div>`;nota($('nt1'),k,v,reg)}
+$('ai').oninput=updA;$('reg').onchange=updA;
+$('ares').onclick=()=>{AL.forEach(l=>$('a_'+l[0]).value=base[l[0]]);$('reg').value='def';updA()};$('ares').onclick();
+const DOC=['Fatura comercial','Conhecimento de embarque','Apólice de seguro','Certificado de origem / licenças'],ER=[['Divergência de peso entre a fatura e o conhecimento de embarque','r'],['Código SH incorreto para a mercadoria','r'],['Câmbio desatualizado na declaração','y']];
+$('ck').innerHTML='<h3>Documentos obrigatórios (marque os que tem)</h3>'+DOC.map((d,i)=>`<label class='cb'><input type='checkbox' data-d='${i}'>${d}</label>`).join('')+'<h3 style="margin-top:14px">Erros comuns (marque os que ocorrem)</h3>'+ER.map((e,i)=>`<label class='cb'><input type='checkbox' data-e='${i}'>${e[0]}</label>`).join('');
+function ckEval(){const q=s=>document.querySelector(s),miss=DOC.filter((d,i)=>!q(`[data-d='${i}']`).checked),er=ER.filter((e,i)=>q(`[data-e='${i}']`).checked);
+const red=er.some(e=>e[1]==='r'),yel=miss.length||er.length;
+const r=red?['Canal vermelho','#b3261e','Inspeção física provável: peso ou código SH divergentes levantam suspeita de subvalorização ou classificação errada.']:yel?['Canal amarelo','#e0b000','Conferência documental provável'+(miss.length?'. Faltam: '+miss.join(', '):'')+(er.length?'. Atualize o câmbio antes de submeter.':'.')]:['Canal verde','#1f7a4d','Documentação completa e sem erros: a liberação direta é o cenário mais provável.'];
+$('cv').style.borderLeftColor=r[1];$('cv').innerHTML=`<b>${r[0]}.</b> ${r[2]}`}
+$('ck').onchange=ckEval;ckEval();
+function mkQ(el,sc,Q){let s=0,n=0;el.innerHTML=Q.map((q,i)=>`<div class='card'><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button class='opt' data-q='${i}' data-o='${j}'>${o}</button>`).join('')}<div class='fb'></div></div>`).join('');
+el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const cd=b.parentElement,fb=cd.querySelector('.fb'),q=Q[+b.dataset.q];if(fb.textContent)return;const ok=+b.dataset.o===q[2];if(ok)s++;n++;b.classList.add(ok?'ok':'bad');cd.querySelector(`[data-o='${q[2]}']`).classList.add('ok');fb.textContent=(ok?'Correto. ':'Não é essa. ')+q[3];if(n===Q.length)sc.textContent=`Resultado: ${s} de ${Q.length}`}}
+mkQ($('q2'),$('sc2'),[
+['Quem desenvolveu o ASYCUDA?',['UNCTAD, da ONU','FMI','Organização Mundial do Comércio'],0,'O ASYCUDA foi desenvolvido pela UNCTAD (Conferência das Nações Unidas sobre Comércio e Desenvolvimento).'],
+['Qual é a ordem correta do fluxo?',['Declaração → manifesto → pagamento → liquidação','Manifesto → declaração → liquidação → seletividade → liberação','Liquidação → seletividade → manifesto → declaração'],1,'A carga é manifestada, depois declarada; o sistema liquida, seleciona o canal e só então libera.'],
+['Qual é a base do IVA na importação do exemplo?',['5.520.000 Kz (só o CIF)','6.127.200 Kz (CIF + direitos + emolumentos)','1.465.008 Kz (os encargos)'],1,'Base = 5.520.000 + 552.000 + 55.200 = 6.127.200 Kz. O IVA de 14% dá 857.808 Kz.'],
+['O que acontece no canal vermelho?',['Liberação direta','Conferência documental','Inspeção física da mercadoria'],2,'O canal vermelho exige inspeção física; o verde libera direto e o amarelo confere documentos.'],
+['Na admissão temporária com suspensão, o que ocorre com direitos e IVA?',['São suspensos, mediante garantia','São pagos em dobro','Passam a ser calculados sobre o FOB'],0,'Os tributos ficam suspensos enquanto a mercadoria cumprir o regime, normalmente com garantia dos valores que seriam devidos.'],
+['Que câmbio entra no cálculo da liquidação?',['O câmbio de referência registado no sistema','O câmbio do dia do pagamento da fatura ao fornecedor','Qualquer câmbio escolhido pelo despachante'],0,'O motor de cálculo usa o câmbio aduaneiro registado no sistema, o que torna o câmbio desatualizado um erro comum.'],
+['O que é o canal azul?',['Inspeção física da mercadoria','Alvo de auditoria pós-desalfandegamento','Liberação sem qualquer registo'],1,'No vídeo da AGT, o canal azul sujeita a declaração a auditoria depois do desalfandegamento.'],
+['Quem emite a nota de saída e quem valida a retirada da mercadoria?',['O despachante e a transportadora','O operador do terminal e a polícia fiscal','O fornecedor estrangeiro e o banco'],1,'Cumpridos os controlos, o operador do terminal emite a nota de saída e a polícia fiscal valida a retirada do recinto.']]);
+// Vídeo
+const vid=$('vid'),vmsg=t=>{$('vst').textContent=t};
+const verr=()=>vmsg('Não foi encontrado um MP4 em '+$('vpath').value+'. Carregue o seu ficheiro MP4 ou abra o vídeo no YouTube.');
+$('vsrc').addEventListener('error',verr);vid.addEventListener('error',verr);vid.addEventListener('loadedmetadata',()=>vmsg(''));
+$('vfile').onchange=e=>{const f=e.target.files[0];if(!f)return;vid.src=URL.createObjectURL(f);vid.load()};
+$('vset').onclick=()=>{vid.src=$('vpath').value.trim();vid.load()};
+const TR=[['00:00',0,'Visão geral e manifesto de carga','O agente de navegação elabora o manifesto e os títulos de transporte no escritório, anexa os documentos de suporte e submete remotamente, sem se deslocar às instalações da AGT.'],['00:33',33,'Declaração aduaneira e referência de pagamento','O despachante elabora a declaração aduaneira, anexa os documentos e submete no sistema. O ASYCUDA gera uma referência para pagamento dos direitos e demais imposições devidas ao Estado.'],['00:57',57,'Canais de seletividade','Após o pagamento, a declaração segue por um canal. Azul: alvo de auditoria pós-desalfandegamento. Verde: segue livre de intervenção de técnico da AGT. Amarelo: verificação documental. Vermelho: inspeção física e controlos devidos.'],['01:25',85,'Nota de saída e polícia fiscal','Cumpridos os controlos aplicáveis, o operador do terminal emite a nota de saída e a polícia fiscal valida a retirada da mercadoria do recinto portuário.']];
+$('tr').innerHTML=TR.map(t=>`<div class='card step'><b>${t[2]}</b><button class='ts' data-t='${t[1]}'>▶ ${t[0]}</button><p>${t[3]}</p></div>`).join('');
+$('tr').onclick=e=>{const b=e.target.closest('.ts');if(!b)return;vid.scrollIntoView({behavior:'smooth',block:'center'});if(vid.readyState<1){vmsg('Carregue ou aponte um MP4 para saltar para este momento.');return}vid.currentTime=+b.dataset.t;vid.play().catch(()=>{})};
+// Tema e voz
+function tema(t){document.documentElement.dataset.theme=t;$('tema').textContent=t==='dark'?'☀ Tema claro':'🌙 Tema escuro';try{localStorage.setItem('aduana_tema',t)}catch(e){}}
+let t0=null;try{t0=localStorage.getItem('aduana_tema')}catch(e){}
+if(!t0)t0=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+tema(t0);$('tema').onclick=()=>tema(document.documentElement.dataset.theme==='dark'?'light':'dark');
+const SS=window.speechSynthesis;let VZ=[];const pf={voz:'',rate:1,pitch:1,vol:1};
+try{Object.assign(pf,JSON.parse(localStorage.getItem('aduana_voz')||'{}'))}catch(e){}
+const savePf=()=>{try{localStorage.setItem('aduana_voz',JSON.stringify(pf))}catch(e){}};
+function syncUI(){$('vrate').value=pf.rate;$('vpitch').value=pf.pitch;$('vvol').value=pf.vol;$('vr').textContent=pf.rate+'x';$('vt').textContent=pf.pitch;$('vv').textContent=Math.round(pf.vol*100)+'%'}
+function loadV(){if(!SS)return;const a=SS.getVoices();VZ=[...a.filter(v=>/^pt/i.test(v.lang)),...a.filter(v=>!/^pt/i.test(v.lang))];
+$('vsel').innerHTML=VZ.length?VZ.map(v=>`<option value='${v.name}'>${v.name} (${v.lang})</option>`).join(''):`<option value=''>Voz padrão do dispositivo</option>`;
+if(VZ.length){if(!VZ.some(v=>v.name===pf.voz))pf.voz=VZ[0].name;$('vsel').value=pf.voz}}
+syncUI();
+if(SS){loadV();SS.onvoiceschanged=loadV}else{$('vmsg').textContent='O seu navegador não suporta leitura de voz. O restante do aplicativo funciona normalmente.';['vplay','vpause','vstop','selok','selst'].forEach(i=>$(i).disabled=true)}
+$('vsel').onchange=()=>{pf.voz=$('vsel').value;savePf()};
+[['vrate','rate'],['vpitch','pitch'],['vvol','vol']].forEach(([id,k])=>$(id).oninput=()=>{pf[k]=parseFloat($(id).value);syncUI();savePf()});
+function norm(t){return t.replace(/\s+/g,' ').replace(/(\d)\.(?=\d{3}(\D|$))/g,'$1').replace(/USD\s*(\d+(?:,\d+)?)/g,'$1 dólares americanos').replace(/(\d+(?:,\d+)?)\s*Kz/g,'$1 kwanzas').replace(/\bUSD\b/g,'dólares americanos').replace(/\bKz\b/g,'kwanzas').replace(/\bCIF\b/g,'C I F').replace(/\bFOB\b/g,'F O B').replace(/\bSH\b/g,'S H').replace(/\bMP4\b/g,'M P 4').replace(/\bHS\b/g,'H S').replace(/\bDU\b/g,'D U').replace(/\bAGT\b/g,'A G T').replace(/ASYCUDA/gi,'Asicuda').replace(/UNCTAD/g,'Unctád').replace(/(\d+(?:,\d+)?)\s*%/g,'$1 por cento').replace(/×/g,' vezes ').replace(/\+/g,' mais ').replace(/=/g,' igual a ').replace(/→/g,', depois, ').replace(/[·—]/g,', ').replace(/\s+\./g,'.')}
+function rstP(){document.querySelectorAll('[data-a=p],#vpause').forEach(b=>b.textContent='⏸ Pausar')}
+function parar(){if(SS)SS.cancel();rstP()}
+function ler(t){if(!SS)return;t=norm(t||'');if(!t.trim()){$('vmsg').textContent='Escreva ou selecione um texto para ouvir.';return}$('vmsg').textContent='';parar();
+const ps=t.match(/[^.!?;]+[.!?;]*/g)||[t],ch=[];let c='';ps.forEach(p=>{if((c+p).length>200){if(c)ch.push(c);c=p}else c+=p});if(c)ch.push(c);
+setTimeout(()=>ch.forEach(x=>{const u=new SpeechSynthesisUtterance(x),v=VZ.find(v=>v.name===pf.voz);if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-PT';u.rate=pf.rate;u.pitch=pf.pitch;u.volume=pf.vol;SS.speak(u)}),60)}
+function pausa(b){if(!SS)return;if(SS.paused){SS.resume();b.textContent='⏸ Pausar'}else{SS.pause();b.textContent='▶ Continuar'}}
+$('vplay').onclick=()=>ler($('vtxt').value);$('vpause').onclick=()=>pausa($('vpause'));$('vstop').onclick=parar;
+let selT='',hid;const sb=$('selb');
+document.addEventListener('selectionchange',()=>{const s=getSelection(),t=s?s.toString().trim():'';clearTimeout(hid);if(t.length>2){selT=t;sb.hidden=false}else hid=setTimeout(()=>{sb.hidden=true},1200)});
+sb.addEventListener('pointerdown',e=>e.preventDefault());$('selok').onclick=()=>{ler(selT);sb.hidden=true};$('selst').onclick=parar;
+function textOf(el){const c=el.cloneNode(true);c.querySelectorAll('.vc').forEach(x=>x.remove());const d=document.createElement('div');d.innerHTML=c.innerHTML.replace(/<\/(td|th|li|p|div|h\d|tr)>|<br\s*\/?>/gi,'. ');return d.textContent}
+if(SS)document.querySelectorAll('.card,.warn').forEach(el=>{if(el.id==='vp'||el.matches('#ab,#cv,#fd')||el.closest('#ta')||el.querySelector('input,select,textarea,.opt,.pills,.card,#ab,#jt,#ta'))return;if(el.textContent.trim().length<40)return;
+el.insertAdjacentHTML('beforeend',`<div class='vc'><button data-a='o'>🔊 Ouvir</button><button data-a='p'>⏸ Pausar</button><button data-a='s'>⏹ Parar</button></div>`)});
+document.addEventListener('click',e=>{const b=e.target.closest('.vc button');if(!b)return;const a=b.dataset.a;if(a==='o')ler(textOf(b.closest('.card,.warn')));else if(a==='p')pausa(b);else parar()});
+// Conta e sessão
+const CLIENT_ID='';
+let gcid=CLIENT_ID,ses=null,gsiTried=false;const prog={tabs:[],q1:'',q2:'',voz:null,tab:'m1'};
+try{gcid=localStorage.getItem('aduana_cid')||CLIENT_ID;ses=JSON.parse(localStorage.getItem('aduana_sessao')||'null')}catch(e){}
+const pk=()=>'aduana_prog_'+(ses?ses.id:'x');
+function loadProg(){try{Object.assign(prog,JSON.parse(localStorage.getItem(pk())||'{}'))}catch(e){}if(prog.voz){Object.assign(pf,prog.voz);syncUI();loadV();savePf()}}
+function saveProg(){if(!ses)return;prog.voz={...pf};try{localStorage.setItem(pk(),JSON.stringify(prog))}catch(e){}}
+function saveSes(){try{if(ses)localStorage.setItem('aduana_sessao',JSON.stringify(ses));else localStorage.removeItem('aduana_sessao')}catch(e){}}
+const mk=(t,f,c='btn')=>{const b=document.createElement('button');b.className=c;b.textContent=t;b.onclick=f;return b};
+const goTab=id=>document.querySelector(`#tabs button[data-t='${id}']`).click();
+function jwt(t){let b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');b+='='.repeat((4-b.length%4)%4);return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}
+function updConta(){$('conta').textContent=ses?'👤 '+(ses.nome||'Conta').split(' ')[0]:'👤 Entrar';$('conta').onclick=()=>goTab('m0')}
+function entrar(p){ses=p;saveSes();prog.tabs=[];prog.q1='';prog.q2='';prog.voz=null;prog.tab='m1';loadProg();saveProg();renderLogin();updConta()}
+function sair(){ses=null;saveSes();try{if(window.google&&google.accounts)google.accounts.id.disableAutoSelect()}catch(e){}prog.tabs=[];prog.q1='';prog.q2='';prog.voz=null;renderLogin();updConta()}
+function renderLogin(){const el=$('lg');el.textContent='';
+if(ses){const w=document.createElement('div');w.className='perf';const av=document.createElement('div');av.className='av';av.textContent=(ses.nome||'?').trim().charAt(0).toUpperCase();
+if(ses.foto&&ses.foto.startsWith('https://')){const im=document.createElement('img');im.src=ses.foto;im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();av.appendChild(im)}
+const tx=document.createElement('div'),n=document.createElement('b'),m=document.createElement('div');n.textContent=ses.nome;m.textContent=ses.tipo==='google'?ses.email:'Modo demonstração (visitante)';tx.append(n,m);w.append(av,tx);el.append(w);
+const pg=document.createElement('p');pg.className='fb';pg.textContent='Módulos visitados: '+prog.tabs.length+' de 8 · Quiz de contabilidade: '+(prog.q1||'por fazer')+' · Quiz do ASYCUDA: '+(prog.q2||'por fazer');el.append(pg);
+el.append(mk('Continuar o curso',()=>goTab(prog.tab||'m1')),' ',mk('Sair / Trocar conta',sair,'btn g'))}
+else{el.append(mk('Entrar com a conta Google',()=>{initG(true);if(!gcid)$('gcfg').scrollIntoView({behavior:'smooth'})},'btn g'),' ',mk('Continuar como visitante (modo demonstração)',()=>entrar({id:'visitante',nome:'Visitante',email:'',foto:'',tipo:'visitante'})))}}
+function initG(go){const st=$('gst');
+if(!gcid){st.textContent='Sem CLIENT_ID configurado: o login com Google está inativo. Cole o seu CLIENT_ID abaixo ou continue como visitante.';return}
+const draw=()=>{google.accounts.id.initialize({client_id:gcid,callback:r=>{try{const p=jwt(r.credential);entrar({id:p.sub,nome:p.name||p.email,email:p.email||'',foto:p.picture||'',tipo:'google'})}catch(e){st.textContent='Não foi possível ler a resposta do Google.'}}});google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',locale:'pt-PT'});st.textContent='Use o botão do Google acima para entrar.';if(go)google.accounts.id.prompt()};
+if(window.google&&google.accounts&&google.accounts.id){draw();return}
+if(gsiTried)return;gsiTried=true;st.textContent='A carregar o Google Identity Services…';
+const fail=()=>{if(!(window.google&&google.accounts))st.textContent='Não foi possível carregar o Google Identity Services neste ambiente (ligação bloqueada). O login Google funciona quando o ficheiro é hospedado no seu site, com o CLIENT_ID e a origem autorizados. Aqui, use o modo visitante.'};
+const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=draw;s.onerror=fail;document.head.appendChild(s);setTimeout(fail,6000)}
+$('gid').value=gcid;$('cids').onclick=()=>{gcid=$('gid').value.trim();try{localStorage.setItem('aduana_cid',gcid)}catch(e){}gsiTried=false;initG(false)};
+if(ses)loadProg();renderLogin();updConta();if(!ses)initG(false);
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;if(t==='m0'){renderLogin();return}if(ses){if(!prog.tabs.includes(t))prog.tabs.push(t);prog.tab=t;saveProg()}}));
+[['score','q1'],['sc2','q2']].forEach(([id,k])=>new MutationObserver(()=>{prog[k]=$(id).textContent.replace('Resultado: ','');saveProg()}).observe($(id),{childList:true,characterData:true,subtree:true}));
+['vsel','vrate','vpitch','vvol'].forEach(i=>{$(i).addEventListener('change',saveProg);$(i).addEventListener('input',saveProg)});
+// Abas
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));scrollTo(0,0)});
+</script>
+</body>
+</html>
